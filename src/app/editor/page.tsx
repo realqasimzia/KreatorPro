@@ -1,4 +1,3 @@
-// src/app/editor/page.tsx
 "use client";
 
 import { useState, useEffect, useRef } from "react";
@@ -33,10 +32,10 @@ interface Template {
 type DragMode = 'move' | 'resize-l' | 'resize-r';
 
 const templates: Template[] = [
-  { id: 'modern', name: 'Modern', font: 'sans', weight: 'bold', color: '#FFFFFF', bg: 'rgba(37, 99, 235, 0.9)', stroke: 'none', radius: '8px', py: '8px', px: '16px', anim: 'fade' },
+  { id: 'modern', name: 'Modern', font: 'sans', weight: 'bold', color: '#FFFFFF', bg: 'rgba(10, 132, 255, 0.9)', stroke: 'none', radius: '8px', py: '8px', px: '16px', anim: 'fade' },
   { id: 'clean', name: 'Clean', font: 'sans', weight: 'semibold', color: '#FFFFFF', bg: 'rgba(0, 0, 0, 0.7)', stroke: 'none', radius: '4px', py: '4px', px: '12px', anim: 'fade' },
   { id: 'hormozi', name: 'Hormozi', font: 'sans', weight: 'extrabold', color: '#FDE047', bg: 'rgba(0, 0, 0, 0.8)', stroke: '2px solid #000', radius: '0px', py: '6px', px: '12px', anim: 'pop' },
-  { id: 'neon', name: 'Neon', font: 'mono', weight: 'bold', color: '#38BDF8', bg: 'transparent', stroke: 'none', radius: '0px', py: '2px', px: '4px', anim: 'glow' },
+  { id: 'neon', name: 'Neon', font: 'mono', weight: 'bold', color: '#0A84FF', bg: 'transparent', stroke: 'none', radius: '0px', py: '2px', px: '4px', anim: 'glow' },
   { id: 'minimal', name: 'Minimal', font: 'serif', weight: 'normal', color: '#FFFFFF', bg: 'transparent', stroke: 'none', radius: '0px', py: '2px', px: '4px', anim: 'fade' },
 ];
 
@@ -232,44 +231,45 @@ export default function EditorPage() {
     else if (e.code === "ArrowLeft") { e.preventDefault(); seekRelative(-0.1); }
     else if (e.code === "ArrowRight") { e.preventDefault(); seekRelative(0.1); }
     else if (e.code === "Delete" || e.code === "Backspace") { if (selectedIds.length) { e.preventDefault(); deleteSelected(); } }
-else if ((e.metaKey || e.ctrlKey) && e.key === "z") { e.preventDefault(); if (e.shiftKey) { redo(); } else { undo(); } }    else if ((e.metaKey || e.ctrlKey) && e.key === "c") { if (selectedIds.length) { e.preventDefault(); copySelected(); } }
+    else if ((e.metaKey || e.ctrlKey) && e.key === "z") { e.preventDefault(); if (e.shiftKey) { redo(); } else { undo(); } }
+    else if ((e.metaKey || e.ctrlKey) && e.key === "c") { if (selectedIds.length) { e.preventDefault(); copySelected(); } }
     else if ((e.metaKey || e.ctrlKey) && e.key === "v") { e.preventDefault(); pasteCaption(); }
   };
 
- useEffect(() => {
-  window.addEventListener("keydown", handleKeyDown);
-  return () => window.removeEventListener("keydown", handleKeyDown);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-}, [isPlaying, selectedIds, history, future, captions]);
+  useEffect(() => {
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isPlaying, selectedIds, history, future, captions]);
 
   const activeCap = captions.find(c => selectedIds.includes(c.id));
 
   return (
-    <div className="flex flex-col h-screen bg-[#0A0B0D] text-white">
-      <header className="h-12 border-b border-[#1F2123] flex items-center justify-between px-4 bg-[#0E0F11] shrink-0 z-30">
+    <div className="flex flex-col h-screen bg-[#0C0E0E] text-white">
+      <header className="h-12 border-b border-white/5 flex items-center justify-between px-4 bg-[#14181C] shrink-0 z-30">
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2 font-bold text-sm">
-            <div className="h-6 w-6 rounded-md bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center">
+            <div className="h-6 w-6 rounded-md bg-[#0A84FF] flex items-center justify-center">
               <Sparkles className="h-3 w-3 text-white" />
             </div>
-            CreatorPro
+            KreatorPro
           </div>
-          <div className="text-xs text-gray-500">{videoName}</div>
+          <div className="text-xs text-[#7C8592]">{videoName}</div>
         </div>
         <div className="flex items-center gap-2">
-          <button onClick={undo} className="p-1.5 rounded hover:bg-white/5 text-gray-400 hover:text-white"><Undo className="h-4 w-4" /></button>
-          <button onClick={redo} className="p-1.5 rounded hover:bg-white/5 text-gray-400 hover:text-white"><Redo className="h-4 w-4" /></button>
-          <div className="w-px h-5 bg-[#1F2123] mx-1"></div>
-          <button onClick={() => videoRef.current?.requestFullscreen()} className="p-1.5 rounded hover:bg-white/5 text-gray-400 hover:text-white"><Maximize2 className="h-4 w-4" /></button>
-          <button className="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-medium text-xs py-1.5 px-4 rounded-md transition-colors flex items-center gap-2 ml-2">
+          <button onClick={undo} className="p-1.5 rounded hover:bg-white/5 text-[#7C8592] hover:text-white"><Undo className="h-4 w-4" /></button>
+          <button onClick={redo} className="p-1.5 rounded hover:bg-white/5 text-[#7C8592] hover:text-white"><Redo className="h-4 w-4" /></button>
+          <div className="w-px h-5 bg-white/5 mx-1"></div>
+          <button onClick={() => videoRef.current?.requestFullscreen()} className="p-1.5 rounded hover:bg-white/5 text-[#7C8592] hover:text-white"><Maximize2 className="h-4 w-4" /></button>
+          <button className="bg-[#0A84FF] hover:bg-[#3B9CFF] text-white font-medium text-xs py-1.5 px-4 rounded-md transition-colors flex items-center gap-2 ml-2">
             <Download className="h-3.5 w-3.5" /> Export
           </button>
         </div>
       </header>
 
       <div className="flex flex-1 overflow-hidden">
-        <aside className="w-72 border-r border-[#1F2123] bg-[#0E0F11] flex flex-col shrink-0 z-20">
-          <div className="flex border-b border-[#1F2123]">
+        <aside className="w-72 border-r border-white/5 bg-[#14181C] flex flex-col shrink-0 z-20">
+          <div className="flex border-b border-white/5">
             <LeftTabBtn icon={Palette} label="Templates" active={leftTab==='templates'} onClick={()=>setLeftTab('templates')} />
             <LeftTabBtn icon={Type} label="Text" active={leftTab==='text'} onClick={()=>setLeftTab('text')} />
             <LeftTabBtn icon={Mic} label="Audio" active={leftTab==='audio'} onClick={()=>setLeftTab('audio')} />
@@ -279,10 +279,10 @@ else if ((e.metaKey || e.ctrlKey) && e.key === "z") { e.preventDefault(); if (e.
           <div className="flex-1 overflow-y-auto p-4">
             {leftTab === 'templates' && (
               <div className="space-y-3">
-                <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider">Viral Styles</h3>
+                <h3 className="text-xs font-bold text-[#7C8592] uppercase tracking-wider">Viral Styles</h3>
                 {templates.map(tpl => (
                   <div key={tpl.id} onClick={() => setActiveTemplate(tpl)}
-                    className={`p-2 rounded-md cursor-pointer transition-all border ${activeTemplate.id === tpl.id ? 'bg-blue-500/10 border-blue-500' : 'bg-transparent border-[#1F2123] hover:border-gray-700'}`}>
+                    className={`p-2 rounded-md cursor-pointer transition-all border ${activeTemplate.id === tpl.id ? 'bg-[#0A84FF]/10 border-[#0A84FF]' : 'bg-transparent border-white/5 hover:border-white/10'}`}>
                     <div className="bg-black h-12 rounded flex items-center justify-center mb-1">
                       <span className="text-sm" style={{ 
                         fontFamily: tpl.font === 'serif' ? 'serif' : tpl.font === 'mono' ? 'monospace' : 'sans-serif',
@@ -293,7 +293,7 @@ else if ((e.metaKey || e.ctrlKey) && e.key === "z") { e.preventDefault(); if (e.
                         borderRadius: tpl.radius,
                         padding: `${tpl.py} ${tpl.px}`,
                         textTransform: tpl.id === 'hormozi' || tpl.id === 'neon' ? 'uppercase' : 'none',
-                        boxShadow: tpl.anim === 'glow' ? '0 0 10px #38BDF8' : 'none'
+                        boxShadow: tpl.anim === 'glow' ? `0 0 10px ${tpl.color}` : 'none'
                       }}>{tpl.name}</span>
                     </div>
                   </div>
@@ -302,31 +302,31 @@ else if ((e.metaKey || e.ctrlKey) && e.key === "z") { e.preventDefault(); if (e.
             )}
             {leftTab === 'text' && (
               <div className="space-y-4">
-                <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider">Typography</h3>
-                <div><label className="text-xs text-gray-400 block mb-1">Font Family</label><select className="w-full bg-[#1F2123] border border-[#2A2D30] rounded py-2 px-3 text-sm text-white focus:outline-none focus:border-blue-500"><option>Inter</option><option>Sans Serif</option><option>Monospace</option></select></div>
+                <h3 className="text-xs font-bold text-[#7C8592] uppercase tracking-wider">Typography</h3>
+                <div><label className="text-xs text-[#7C8592] block mb-1">Font Family</label><select className="w-full bg-[#0C0E0E] border border-white/5 rounded py-2 px-3 text-sm text-white focus:outline-none focus:border-[#0A84FF]"><option>Inter</option><option>Sans Serif</option><option>Monospace</option></select></div>
                 <div className="grid grid-cols-2 gap-2">
-                  <div><label className="text-xs text-gray-400 block mb-1">Size</label><input type="number" defaultValue={32} className="w-full bg-[#1F2123] border border-[#2A2D30] rounded py-2 px-3 text-sm text-white focus:outline-none focus:border-blue-500"/></div>
-                  <div><label className="text-xs text-gray-400 block mb-1">Weight</label><select className="w-full bg-[#1F2123] border border-[#2A2D30] rounded py-2 px-3 text-sm text-white focus:outline-none focus:border-blue-500"><option>Bold</option><option>Normal</option></select></div>
+                  <div><label className="text-xs text-[#7C8592] block mb-1">Size</label><input type="number" defaultValue={32} className="w-full bg-[#0C0E0E] border border-white/5 rounded py-2 px-3 text-sm text-white focus:outline-none focus:border-[#0A84FF]"/></div>
+                  <div><label className="text-xs text-[#7C8592] block mb-1">Weight</label><select className="w-full bg-[#0C0E0E] border border-white/5 rounded py-2 px-3 text-sm text-white focus:outline-none focus:border-[#0A84FF]"><option>Bold</option><option>Normal</option></select></div>
                 </div>
               </div>
             )}
             {leftTab === 'audio' && (
               <div className="space-y-4">
-                <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider">AI Audio</h3>
-                <div className="bg-[#1F2123] p-3 rounded-md text-sm text-gray-300 border border-[#2A2D30]">
+                <h3 className="text-xs font-bold text-[#7C8592] uppercase tracking-wider">AI Audio</h3>
+                <div className="bg-[#0C0E0E] p-3 rounded-md text-sm text-[#B8BEC7] border border-white/5">
                   <p className="mb-2 font-medium text-white">Audio Cleanup</p>
-                  <p className="text-xs text-gray-500 mb-3">Remove background noise and enhance voice.</p>
-                  <button className="w-full bg-blue-600 hover:bg-blue-500 text-white text-xs py-2 rounded font-medium">Enhance Audio</button>
+                  <p className="text-xs text-[#7C8592] mb-3">Remove background noise and enhance voice.</p>
+                  <button className="w-full bg-[#0A84FF] hover:bg-[#3B9CFF] text-white text-xs py-2 rounded font-medium transition-colors">Enhance Audio</button>
                 </div>
               </div>
             )}
-            {leftTab === 'brand' && <div className="text-xs text-gray-500">Brand Kit Panel</div>}
+            {leftTab === 'brand' && <div className="text-xs text-[#7C8592]">Brand Kit Panel</div>}
           </div>
         </aside>
 
-        <main className="flex-1 flex flex-col bg-[#0A0B0D] overflow-hidden">
+        <main className="flex-1 flex flex-col bg-[#0C0E0E] overflow-hidden">
           <div className="flex-1 flex items-center justify-center p-6 relative">
-            <div className="relative w-full max-w-4xl aspect-video bg-black rounded-lg overflow-hidden border border-[#1F2123] shadow-2xl">
+            <div className="relative w-full max-w-4xl aspect-video bg-black rounded-lg overflow-hidden border border-white/5 shadow-2xl">
               {videoUrl ? (
                 <video ref={videoRef} src={videoUrl} className="w-full h-full object-contain" 
                   onTimeUpdate={() => { 
@@ -340,7 +340,7 @@ else if ((e.metaKey || e.ctrlKey) && e.key === "z") { e.preventDefault(); if (e.
                   onPause={() => setIsPlaying(false)}
                   onLoadedMetadata={() => { if(videoRef.current) setDuration(videoRef.current.duration); }} 
                 />
-              ) : <div className="flex items-center justify-center h-full"><p className="text-gray-600">No media loaded</p></div>}
+              ) : <div className="flex items-center justify-center h-full"><p className="text-[#7C8592]">No media loaded</p></div>}
               
               <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 pointer-events-none">
                 {activeCap && (
@@ -349,7 +349,7 @@ else if ((e.metaKey || e.ctrlKey) && e.key === "z") { e.preventDefault(); if (e.
                     borderRadius: activeTemplate.radius, 
                     padding: `${activeTemplate.py} ${activeTemplate.px}`, 
                     border: activeTemplate.stroke,
-                    boxShadow: activeTemplate.anim === 'glow' ? '0 0 15px #38BDF8' : 'none'
+                    boxShadow: activeTemplate.anim === 'glow' ? `0 0 15px ${activeTemplate.color}` : 'none'
                   }}>
                     <span style={{ 
                       fontFamily: activeTemplate.font === 'serif' ? 'serif' : activeTemplate.font === 'mono' ? 'monospace' : 'sans-serif',
@@ -364,47 +364,47 @@ else if ((e.metaKey || e.ctrlKey) && e.key === "z") { e.preventDefault(); if (e.
             </div>
           </div>
 
-          <div className="h-12 border-t border-[#1F2123] flex items-center justify-between px-6 bg-[#0E0F11]">
-            <div className="text-xs font-mono text-gray-400">{formatTime(currentTime)} / {formatTime(duration)}</div>
+          <div className="h-12 border-t border-white/5 flex items-center justify-between px-6 bg-[#14181C]">
+            <div className="text-xs font-mono text-[#7C8592]">{formatTime(currentTime)} / {formatTime(duration)}</div>
             <div className="flex items-center gap-4">
-              <button onClick={() => { if (videoRef.current) videoRef.current.currentTime = 0; }} className="text-gray-400 hover:text-white"><SkipBack className="h-4 w-4" /></button>
+              <button onClick={() => { if (videoRef.current) videoRef.current.currentTime = 0; }} className="text-[#7C8592] hover:text-white"><SkipBack className="h-4 w-4" /></button>
               <button onClick={togglePlay} className="h-8 w-8 rounded-full bg-white text-black flex items-center justify-center hover:bg-gray-200">
                 {isPlaying ? <Pause className="h-4 w-4 fill-black" /> : <Play className="h-4 w-4 fill-black" />}
               </button>
-              <button onClick={() => { if (videoRef.current) videoRef.current.currentTime = duration; }} className="text-gray-400 hover:text-white"><SkipForward className="h-4 w-4" /></button>
+              <button onClick={() => { if (videoRef.current) videoRef.current.currentTime = duration; }} className="text-[#7C8592] hover:text-white"><SkipForward className="h-4 w-4" /></button>
             </div>
             <div className="flex items-center gap-2">
-              <Volume2 className="h-4 w-4 text-gray-400" />
-              <input type="range" defaultValue="100" className="w-16 accent-blue-500" />
+              <Volume2 className="h-4 w-4 text-[#7C8592]" />
+              <input type="range" defaultValue="100" className="w-16 accent-[#0A84FF]" />
             </div>
           </div>
         </main>
 
-        <aside className="w-80 border-l border-[#1F2123] bg-[#0E0F11] flex flex-col shrink-0 z-20">
-          <div className="h-10 border-b border-[#1F2123] flex items-center justify-between px-4 shrink-0">
+        <aside className="w-80 border-l border-white/5 bg-[#14181C] flex flex-col shrink-0 z-20">
+          <div className="h-10 border-b border-white/5 flex items-center justify-between px-4 shrink-0">
             <h3 className="text-xs font-semibold text-white uppercase tracking-wider">Caption Workspace</h3>
             <div className="flex gap-1">
-              <button onClick={addCaption} className="text-gray-400 hover:text-white p-1"><Plus className="h-4 w-4" /></button>
-              {selectedIds.length > 1 && <button onClick={mergeSelected} className="text-gray-400 hover:text-white p-1"><Merge className="h-4 w-4" /></button>}
-              <button onClick={copySelected} className="text-gray-400 hover:text-white p-1"><Copy className="h-4 w-4" /></button>
-              <button onClick={deleteSelected} className="text-gray-400 hover:text-red-400 p-1"><Trash2 className="h-4 w-4" /></button>
+              <button onClick={addCaption} className="text-[#7C8592] hover:text-white p-1"><Plus className="h-4 w-4" /></button>
+              {selectedIds.length > 1 && <button onClick={mergeSelected} className="text-[#7C8592] hover:text-white p-1"><Merge className="h-4 w-4" /></button>}
+              <button onClick={copySelected} className="text-[#7C8592] hover:text-white p-1"><Copy className="h-4 w-4" /></button>
+              <button onClick={deleteSelected} className="text-[#7C8592] hover:text-red-400 p-1"><Trash2 className="h-4 w-4" /></button>
             </div>
           </div>
           
-          <div className="p-3 border-b border-[#1F2123] space-y-2">
+          <div className="p-3 border-b border-white/5 space-y-2">
             <div className="relative">
-              <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-gray-500" />
-              <input placeholder="Search captions..." className="w-full bg-[#1F2123] border border-[#2A2D30] rounded py-1.5 pl-8 pr-3 text-xs text-white focus:outline-none focus:border-blue-500" />
+              <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[#7C8592]" />
+              <input placeholder="Search captions..." className="w-full bg-[#0C0E0E] border border-white/5 rounded py-1.5 pl-8 pr-3 text-xs text-white focus:outline-none focus:border-[#0A84FF]" />
             </div>
           </div>
 
           <div className="flex-1 overflow-y-auto p-2 space-y-1">
             {captions.map((cap) => (
               <div key={cap.id} onClick={() => setSelectedIds([cap.id])}
-                className={`bg-[#1F2123] border rounded-sm p-2 cursor-pointer transition-colors ${selectedIds.includes(cap.id) ? 'border-blue-500 bg-blue-500/10' : 'border-transparent hover:border-[#2A2D30]'}`}>
+                className={`bg-[#0C0E0E] border rounded-sm p-2 cursor-pointer transition-colors ${selectedIds.includes(cap.id) ? 'border-[#0A84FF] bg-[#0A84FF]/10' : 'border-transparent hover:border-white/5'}`}>
                 <div className="flex justify-between items-center mb-1">
-                  <p className="text-[10px] text-gray-500 font-mono">{formatTime(cap.start)}</p>
-                  <button onClick={(e) => { e.stopPropagation(); splitCaption(cap.id); }} className="text-gray-500 hover:text-white"><Scissors className="h-3 w-3" /></button>
+                  <p className="text-[10px] text-[#7C8592] font-mono">{formatTime(cap.start)}</p>
+                  <button onClick={(e) => { e.stopPropagation(); splitCaption(cap.id); }} className="text-[#7C8592] hover:text-white"><Scissors className="h-3 w-3" /></button>
                 </div>
                 <textarea 
                   value={cap.text} 
@@ -419,23 +419,23 @@ else if ((e.metaKey || e.ctrlKey) && e.key === "z") { e.preventDefault(); if (e.
         </aside>
       </div>
 
-      <div className="h-44 border-t border-[#1F2123] bg-[#0E0F11] flex flex-col shrink-0 z-30">
-        <div className="h-8 border-b border-[#1F2123] flex items-center justify-between px-4 shrink-0">
+      <div className="h-44 border-t border-white/5 bg-[#14181C] flex flex-col shrink-0 z-30">
+        <div className="h-8 border-b border-white/5 flex items-center justify-between px-4 shrink-0">
           <div className="flex items-center gap-4">
-            <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">Timeline</span>
+            <span className="text-xs font-bold text-[#7C8592] uppercase tracking-wider">Timeline</span>
             <div className="flex gap-1">
-              <button onClick={() => setZoom(Math.max(0.5, zoom - 0.2))} className="p-1 rounded hover:bg-white/5 text-gray-400 hover:text-white"><ZoomOut className="h-3.5 w-3.5" /></button>
-              <button onClick={() => setZoom(Math.min(4, zoom + 0.2))} className="p-1 rounded hover:bg-white/5 text-gray-400 hover:text-white"><ZoomIn className="h-3.5 w-3.5" /></button>
+              <button onClick={() => setZoom(Math.max(0.5, zoom - 0.2))} className="p-1 rounded hover:bg-white/5 text-[#7C8592] hover:text-white"><ZoomOut className="h-3.5 w-3.5" /></button>
+              <button onClick={() => setZoom(Math.min(4, zoom + 0.2))} className="p-1 rounded hover:bg-white/5 text-[#7C8592] hover:text-white"><ZoomIn className="h-3.5 w-3.5" /></button>
             </div>
           </div>
         </div>
 
         <div className="flex-1 flex flex-col overflow-hidden">
-          <div className="h-5 flex border-b border-[#1F2123]">
-            <div className="w-16 border-r border-[#1F2123] shrink-0"></div>
+          <div className="h-5 flex border-b border-white/5">
+            <div className="w-16 border-r border-white/5 shrink-0"></div>
             <div ref={timelineTrackRef} className="flex-1 relative cursor-pointer" onClick={handleSeek}>
               {Array.from({ length: Math.ceil(duration) + 1 }).map((_, i) => (
-                <div key={i} className="absolute top-0 h-full border-l border-gray-800 text-[8px] text-gray-600 pl-1" style={{ left: `${(i / duration) * 100 * zoom}%` }}>
+                <div key={i} className="absolute top-0 h-full border-l border-white/5 text-[8px] text-[#7C8592] pl-1" style={{ left: `${(i / duration) * 100 * zoom}%` }}>
                   {i % 5 === 0 ? `${i}s` : ''}
                 </div>
               ))}
@@ -443,30 +443,30 @@ else if ((e.metaKey || e.ctrlKey) && e.key === "z") { e.preventDefault(); if (e.
           </div>
 
           <div className="flex-1 overflow-y-auto">
-            <div className="h-7 flex border-b border-[#1F2123]">
-              <div className="w-16 border-r border-[#1F2123] shrink-0 flex items-center px-2 text-[10px] text-gray-500 font-medium">V1</div>
-              <div className="flex-1 relative bg-[#0A0B0D]">
-                <div className="absolute inset-y-0.5 left-0 bg-blue-900/40 border border-blue-800/50 rounded-sm" style={{ width: `${100 * zoom}%` }}></div>
+            <div className="h-7 flex border-b border-white/5">
+              <div className="w-16 border-r border-white/5 shrink-0 flex items-center px-2 text-[10px] text-[#7C8592] font-medium">V1</div>
+              <div className="flex-1 relative bg-[#0C0E0E]">
+                <div className="absolute inset-y-0.5 left-0 bg-[#0A84FF]/20 border border-[#0A84FF]/30 rounded-sm" style={{ width: `${100 * zoom}%` }}></div>
               </div>
             </div>
             
-            <div className="h-7 flex border-b border-[#1F2123]">
-              <div className="w-16 border-r border-[#1F2123] shrink-0 flex items-center px-2 text-[10px] text-gray-500 font-medium">A1</div>
-              <div className="flex-1 relative bg-[#0A0B0D] overflow-hidden">
+            <div className="h-7 flex border-b border-white/5">
+              <div className="w-16 border-r border-white/5 shrink-0 flex items-center px-2 text-[10px] text-[#7C8592] font-medium">A1</div>
+              <div className="flex-1 relative bg-[#0C0E0E] overflow-hidden">
                 <div className="absolute inset-0 flex items-center justify-around px-2 opacity-60">
                   {Array.from({ length: Math.ceil(100 * zoom) }).map((_, i) => {
                     const h = Math.sin(i * 0.5) * 8 + Math.cos(i * 0.3) * 6 + 8;
-                    return <div key={i} className="w-px bg-sky-500/80" style={{ height: `${Math.abs(h)}px` }}></div>;
+                    return <div key={i} className="w-px bg-[#0A84FF]/80" style={{ height: `${Math.abs(h)}px` }}></div>;
                   })}
                 </div>
               </div>
             </div>
 
             <div className="h-12 flex">
-              <div className="w-16 border-r border-[#1F2123] shrink-0 flex items-center px-2 text-[10px] text-gray-500 font-medium">C1</div>
-              <div className="flex-1 relative bg-[#111316] cursor-pointer" onClick={handleSeek}>
-                <div className="absolute top-[-20px] bottom-0 w-px bg-blue-500 z-20 pointer-events-none" style={{ left: `calc(1rem + ${(currentTime / duration) * 100 * zoom}% - 1rem)` }}>
-                  <div className="w-2.5 h-2.5 bg-blue-500 rotate-45 -mt-1 -ml-[4px]"></div>
+              <div className="w-16 border-r border-white/5 shrink-0 flex items-center px-2 text-[10px] text-[#7C8592] font-medium">C1</div>
+              <div className="flex-1 relative bg-[#0C0E0E] cursor-pointer" onClick={handleSeek}>
+                <div className="absolute top-[-20px] bottom-0 w-px bg-[#0A84FF] z-20 pointer-events-none" style={{ left: `calc(1rem + ${(currentTime / duration) * 100 * zoom}% - 1rem)` }}>
+                  <div className="w-2.5 h-2.5 bg-[#0A84FF] rotate-45 -mt-1 -ml-[4px]"></div>
                 </div>
                 
                 {captions.map((cap) => {
@@ -476,10 +476,10 @@ else if ((e.metaKey || e.ctrlKey) && e.key === "z") { e.preventDefault(); if (e.
                     <div key={cap.id}
                       onMouseDown={(e) => onDragCaption(e, cap.id, 'move')}
                       onClick={(e) => { e.stopPropagation(); setSelectedIds([cap.id]); }}
-                      className={`absolute top-1 bottom-1 rounded-sm flex items-center justify-center text-[10px] font-medium text-white truncate px-2 cursor-grab active:cursor-grabbing transition-colors ${selectedIds.includes(cap.id) ? 'bg-blue-600/80 border border-blue-400' : 'bg-blue-900/50 border border-blue-700/50 hover:bg-blue-800/60'}`}
+                      className={`absolute top-1 bottom-1 rounded-sm flex items-center justify-center text-[10px] font-medium text-white truncate px-2 cursor-grab active:cursor-grabbing transition-colors ${selectedIds.includes(cap.id) ? 'bg-[#0A84FF]/80 border border-[#0A84FF]' : 'bg-[#0A84FF]/30 border border-[#0A84FF]/50 hover:bg-[#0A84FF]/50'}`}
                       style={{ left: `${leftPct}%`, width: `${widthPct}%` }}>
-                      <div onMouseDown={(e) => onDragCaption(e, cap.id, 'resize-l')} className="absolute left-0 top-0 bottom-0 w-1 bg-blue-300/50 cursor-ew-resize"></div>
-                      <div onMouseDown={(e) => onDragCaption(e, cap.id, 'resize-r')} className="absolute right-0 top-0 bottom-0 w-1 bg-blue-300/50 cursor-ew-resize"></div>
+                      <div onMouseDown={(e) => onDragCaption(e, cap.id, 'resize-l')} className="absolute left-0 top-0 bottom-0 w-1 bg-white/30 cursor-ew-resize"></div>
+                      <div onMouseDown={(e) => onDragCaption(e, cap.id, 'resize-r')} className="absolute right-0 top-0 bottom-0 w-1 bg-white/30 cursor-ew-resize"></div>
                       {cap.text}
                     </div>
                   );
@@ -495,7 +495,7 @@ else if ((e.metaKey || e.ctrlKey) && e.key === "z") { e.preventDefault(); if (e.
 
 function LeftTabBtn({ icon: Icon, label, active, onClick }: { icon: LucideIcon; label: string; active: boolean; onClick: () => void }) {
   return (
-    <button onClick={onClick} className={`flex-1 py-2.5 flex flex-col items-center text-[10px] font-medium transition-colors ${active ? 'text-blue-400 border-b-2 border-blue-500' : 'text-gray-500 hover:text-gray-300 border-b-2 border-transparent'}`}>
+    <button onClick={onClick} className={`flex-1 py-2.5 flex flex-col items-center text-[10px] font-medium transition-colors ${active ? 'text-[#0A84FF] border-b-2 border-[#0A84FF]' : 'text-[#7C8592] hover:text-white border-b-2 border-transparent'}`}>
       <Icon className="h-4 w-4 mb-0.5" /> {label}
     </button>
   );

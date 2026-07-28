@@ -1,12 +1,15 @@
 import { NextResponse } from 'next/server';
+import { OpenAI } from "openai";
 
 export const runtime = 'nodejs';
-export const maxDuration = 300;
+export const maxDuration = 300; // 5 minutes for long videos
+
+const openai = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY,
+});
 
 export async function POST(req: Request) {
   try {
-    console.log("1. Received upload request...");
-    
     const formData = await req.formData();
     const file = formData.get('video') as File;
     
@@ -14,25 +17,35 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "No video file found" }, { status: 400 });
     }
 
-    console.log(`2. Processing file: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`);
+    console.log(`[Transcribe API] Received: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`);
 
-    // Simulate network/AI delay so the progress bar can finish
-    await new Promise((resolve) => setTimeout(resolve, 2000));
+    // Convert to Buffer for OpenAI
+    const arrayBuffer = await file.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
+    const audioFile = new File([buffer], file.name, { type: file.type });
 
-    console.log("3. Mock transcription complete!");
+    // Send to OpenAI Whisper API (gpt-4o-mini-transcribe or whisper-1)
+    console.log("[Transcribe API] Sending to OpenAI...");
+    const transcription = await openai.audio.transcriptions.create({
+      file: audioFile,
+      model: "whisper-1", // Use "gpt-4o-mini-transcribe" when available in your API tier
+      response_format: "verbose_json",
+      timestamp_granularities: ["word", "segment"],
+      language: "en", // You can make this dynamic based on user input
+    });
+
+    console.log("[Transcribe API] Transcription complete!");
     
-    // Returning fake transcription data
     return NextResponse.json({ 
       success: true, 
-      message: "Video transcribed successfully!",
-      transcription: {
-        text: "This is a mock transcription. Add your OpenAI key later to get real captions!",
-        duration: 10.5
-      }
+      text: transcription.text,
+      duration: transcription.duration,
+      segments: transcription.segments,
+      words: transcription.words
     });
 
   } catch (error) {
-    console.error("Backend Upload Error:", error);
-    return NextResponse.json({ error: "Upload failed. Check server logs." }, { status: 500 });
+    console.error("[Transcribe API] Error:", error);
+    return NextResponse.json({ error: "Transcription failed" }, { status: 500 });
   }
 }

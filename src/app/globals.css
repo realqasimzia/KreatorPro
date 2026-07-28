@@ -2,26 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg-base: 12 14 14; /* #0C0E0E */
+    --bg-surface: 20 24 28; /* #14181C */
+    --bg-card: 24 28 32; /* Slightly lighter for inputs */
+    --border-base: 255 255 255 / 0.08;
+    --text-primary: 255 255 255; /* #FFFFFF */
+    --text-secondary: 184 190 199; /* #B8BEC7 */
+    --text-muted: 124 133 146; /* #7C8592 */
+    --accent-primary: 10 132 255; /* #0A84FF */
+    --accent-hover: 51 153 255; /* Lighter hover state */
   }
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: rgb(var(--bg-base));
+  color: rgb(var(--text-primary));
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-}
+/* Universal Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
